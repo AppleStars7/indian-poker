@@ -1,0 +1,555 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+/* 화면 전환 */
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 시작 화면 */
+.start-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.game-title {
+  font-size: 3em;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.rules-section {
+  margin-top: 40px;
+  text-align: left;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.rules-section h3 {
+  margin-bottom: 15px;
+  color: #667eea;
+}
+
+.rules-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rules-section li {
+  padding: 8px 0;
+  padding-left: 25px;
+  position: relative;
+}
+
+.rules-section li:before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+}
+
+/* 버튼 스타일 */
+.btn {
+  padding: 15px 40px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-ready {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4);
+}
+
+.btn-ready:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 239, 125, 0.6);
+}
+
+/* 대기 화면 */
+.waiting-container {
+  text-align: center;
+  color: white;
+}
+
+.waiting-container h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+.spinner {
+  width: 80px;
+  height: 80px;
+  border: 8px solid rgba(255, 255, 255, 0.3);
+  border-top: 8px solid white;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 게임 화면 */
+#gameScreen {
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.player-area {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-height: 200px;
+}
+
+.opponent-area {
+  margin-bottom: 20px;
+}
+
+.my-area {
+  margin-top: 20px;
+}
+
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.player-label {
+  color: #667eea;
+  font-size: 1.3em;
+}
+
+.chip-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+  padding: 8px 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(253, 203, 110, 0.4);
+}
+
+.chip-icon {
+  font-size: 1.5em;
+}
+
+/* 카드 스타일 */
+.card-display {
+  perspective: 1000px;
+}
+
+.card {
+  width: 120px;
+  height: 170px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4em;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: 4px solid #667eea;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 3em;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card.flip {
+  animation: flipCard 0.6s ease;
+}
+
+@keyframes flipCard {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(180deg); }
+}
+
+/* 베팅 정보 */
+.current-bet {
+  background: rgba(102, 126, 234, 0.1);
+  padding: 10px 25px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+/* 게임 중앙 */
+.game-center {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.game-info {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.round-info {
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.pot-display {
+  background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+  padding: 15px 30px;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(253, 203, 110, 0.4);
+  text-align: center;
+}
+
+.pot-label {
+  font-size: 0.9em;
+  color: #333;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.pot-amount {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.carry-over-notice {
+  background: #ff6b6b;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.turn-indicator {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-size: 1.2em;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4);
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4); }
+  50% { box-shadow: 0 4px 25px rgba(56, 239, 125, 0.7); }
+}
+
+.turn-indicator.opponent-turn {
+  background: linear-gradient(135deg, #e66767 0%, #f093fb 100%);
+  box-shadow: 0 4px 15px rgba(230, 103, 103, 0.4);
+}
+
+.ready-section {
+  display: flex;
+  justify-content: center;
+}
+
+/* 베팅 컨트롤 */
+.betting-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.bet-amount-selector {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+}
+
+.bet-amount-selector label {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.bet-amount-selector input {
+  width: 100px;
+  padding: 10px;
+  font-size: 1.1em;
+  border: 2px solid #667eea;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-fold {
+  background: linear-gradient(135deg, #ee5a6f 0%, #f29263 100%);
+  color: white;
+  padding: 12px 30px;
+  font-size: 1em;
+}
+
+.btn-fold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(238, 90, 111, 0.5);
+}
+
+.btn-call {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  padding: 12px 30px;
+  font-size: 1em;
+}
+
+.btn-call:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5);
+}
+
+.btn-raise {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+  padding: 12px 30px;
+  font-size: 1em;
+}
+
+.btn-raise:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 233, 123, 0.5);
+}
+
+/* 모달 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-content h2 {
+  color: #667eea;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+.result-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 30px 0;
+}
+
+.result-card-display p {
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #666;
+}
+
+.modal-content p {
+  font-size: 1.2em;
+  margin: 15px 0;
+  color: #333;
+}
+
+#resultMessage {
+  font-weight: bold;
+  font-size: 1.4em;
+  color: #667eea;
+}
+
+#gameOverMessage {
+  font-weight: bold;
+  font-size: 1.5em;
+  color: #667eea;
+  margin: 30px 0;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .game-title {
+    font-size: 2em;
+  }
+
+  .card {
+    width: 90px;
+    height: 130px;
+    font-size: 3em;
+  }
+
+  .player-area {
+    padding: 20px;
+  }
+
+  .game-info {
+    gap: 15px;
+  }
+
+  .result-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* 승리/패배 효과 */
+.winner-effect {
+  animation: winnerGlow 1s ease-in-out;
+}
+
+@keyframes winnerGlow {
+  0%, 100% { 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  50% { 
+    box-shadow: 0 10px 40px rgba(67, 233, 123, 0.8);
+  }
+}
+
+.loser-effect {
+  animation: loserShake 0.5s ease-in-out;
+}
+
+@keyframes loserShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
